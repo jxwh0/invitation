@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Envelope + Letter (Open/Close on Click)</title>
+    <!-- Bubbly/happy fonts for the invitation text -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fredoka+One&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="envelope-wrapper">
+        <div class="envelope">
+          <div class="letter">
+            <div class="text">
+              <strong>Dear Dada,</strong>
+              <p>
+                Guess what? I've got a little surprise waiting just for you! 😉
+              </p>
+              <p>
+                I'm so excited I can barely keep it to myself — are you excited
+                too?
+              </p>
+              <div class="dialog-sequence">
+                <div class="dialog" id="dialog1">
+                  <button class="cute-button">Yes, I'm excited!</button>
+                </div>
+                <div class="dialog" id="dialog2" style="display: none">
+                  <p>Are u really excited???</p>
+                  <button class="cute-button">Yess im readyy!</button>
+                </div>
+                <div class="dialog" id="dialog3" style="display: none">
+                  <p>Weeeh??</p>
+                  <button class="cute-button">Oo ngaa im excited naa!</button>
+                </div>
+                <div class="dialog" id="dialog4" style="display: none">
+                  <p>Okieeeee hehehe click yes na</p>
+                  <button class="cute-button">Yeheeeey!</button>
+                </div>
+                <div class="dialog" id="dialog5" style="display: none">
+                  <p>🎉 Yaaaaay! 🎉</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="heart"></div>
+      </div>
+    </div>
+    <script>
+      const envelope = document.querySelector(".envelope-wrapper");
+      envelope.addEventListener("click", () => {
+        envelope.classList.toggle("flap");
+      });
+
+      // Dialog sequence handling
+      const dialogs = document.querySelectorAll(".dialog");
+      dialogs.forEach((dialog, index) => {
+        const button = dialog.querySelector("button");
+        if (!button) return; // Skip if no button (last dialog)
+
+        button.addEventListener("click", (e) => {
+          e.stopPropagation(); // Prevent envelope from closing
+          dialog.style.display = "none";
+          dialogs[index + 1].style.display = "block";
+
+          // If this is the last button (dialog4)
+          if (dialog.id === "dialog4") {
+            // Add fade out effect
+            document.body.classList.add("fade-out");
+            // Wait for the last animation and fade out to play
+            setTimeout(() => {
+              window.location.href = "page2.html";
+            }, 1500); // Wait 1.5s before redirecting
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
